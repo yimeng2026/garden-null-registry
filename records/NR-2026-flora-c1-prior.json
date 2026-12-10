@@ -1,0 +1,23 @@
+{
+ "record_id": "NR-2026-flora-c1-prior",
+ "domain": "AI 提议筛选（生物分子结构预测）",
+ "hypothesis": "语言先验约束（C1）能使结构预测优于匹配随机约束（C2）：单种子下 C1=3.48Å 明显优于 C2=4.15Å（C0 无约束 4.17Å）",
+ "zero_model": {
+  "definition": "C2 = 对齐后的匹配随机约束对照组（同分布随机替换约束内容）",
+  "statistic": "多种子平均 C1/C2/C0（Å）",
+  "threshold": "kill_when_no_gain：干净复现后 C1 ≤ C2 即判 null，禁止换种子重跑"
+ },
+ "judgment": {
+  "verdict": "未通过",
+  "prereg_commit": "外部案例（FLORA 已归档仓，commit 未登记）",
+  "rule": "多种子 + 修正催化定义后干净复现：C1=4.13 / C2=4.11 / C0=4.17 ⇒ 语言先验打不过随机约束，判 null"
+ },
+ "data_files": [
+  {
+   "name": "FLORA 仓库（已归档，read-only）",
+   "sha256": null,
+   "note": "外部案例：数据哈希见原仓；本条目为种子示范"
+  }
+ ],
+ "registered_at": "2026-12-10"
+}
