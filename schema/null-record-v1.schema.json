@@ -1,0 +1,108 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "null-record v1（负结果/零模型登记条目）",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "record_id",
+  "domain",
+  "hypothesis",
+  "zero_model",
+  "judgment",
+  "data_files",
+  "registered_at"
+ ],
+ "properties": {
+  "record_id": {
+   "type": "string",
+   "pattern": "^NR-[0-9]{4}-[A-Za-z0-9_-]+$"
+  },
+  "domain": {
+   "type": "string"
+  },
+  "hypothesis": {
+   "type": "string",
+   "minLength": 12
+  },
+  "zero_model": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "definition",
+    "statistic",
+    "threshold"
+   ],
+   "properties": {
+    "definition": {
+     "type": "string",
+     "minLength": 12
+    },
+    "statistic": {
+     "type": "string"
+    },
+    "threshold": {
+     "type": "string"
+    }
+   }
+  },
+  "judgment": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "verdict",
+    "prereg_commit",
+    "rule"
+   ],
+   "properties": {
+    "verdict": {
+     "enum": [
+      "通过",
+      "未通过",
+      "跳过",
+      "受阻",
+      "未运行"
+     ]
+    },
+    "prereg_commit": {
+     "type": "string"
+    },
+    "rule": {
+     "type": "string",
+     "minLength": 8
+    }
+   }
+  },
+  "data_files": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "sha256",
+     "note"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "sha256": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^([0-9a-f]{64})$"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "registered_at": {
+   "type": "string",
+   "pattern": "^[0-9-]{10}"
+  }
+ }
+}
