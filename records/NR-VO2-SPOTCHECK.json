@@ -1,0 +1,19 @@
+{
+ "record_id": "NR-VO2-SPOTCHECK",
+ "result_type": "audit_self_verification",
+ "papers_fulltext_checked": [
+  "VO2-08",
+  "VO2-09",
+  "VO2-11"
+ ],
+ "misclassifications": 0,
+ "unretrievable": [
+  "VO2-01 (Nouman2018 Opt.Express, publisher JS challenge)"
+ ],
+ "headline_unchanged": "12/13 = 92.3% (Wilson 95% CI 66.7-98.6%)",
+ "concept_doi": "10.5281/zenodo.25078290",
+ "version_doi": "10.5281/zenodo.25079954",
+ "version_label": "v2",
+ "near_miss": "MDPI ISSN 误猜 2079-4991(Nanomaterials) 命中他文，改 2079-6412(Coatings) 并按标题核对后确认——若未核对即造假。",
+ "registered_at": "2026-12-11"
+}
