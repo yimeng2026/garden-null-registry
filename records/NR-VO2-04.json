@@ -1,0 +1,18 @@
+{
+ "record_id": "NR-VO2-04",
+ "result_type": "external_literature_claim_insufficient_evidence",
+ "source": "Li et al., JOSA B 40:1931 (2023), DOI 10.1364/JOSAB.491612",
+ "claim_verbatim": "Through theoretical and simulation study ... polarization conversion ratio reach more than 95% ... relative bandwidth more than 74% ... still good performance after the phase transformation of VO2 ... generate OAM ... RCS reduction",
+ "null_or_negative_statement": "在所给摘要/检索片段证据下，该装置级/可调主张未获实测支持（非断言其错误，而是证据不足以确认）。",
+ "failure_modes": [
+  "SID-F7",
+  "SID-F2",
+  "SID-F8"
+ ],
+ "evidence_basis": "explicitly 'theoretical and simulation study'",
+ "validation_type": "simulation_only",
+ "verdict": "failed",
+ "reproduce": "确定性规则见 garden-audit-live/records/vo2_audit.py；仅据公开摘要，待全文复核可改判。",
+ "registered_at": "2026-12-11",
+ "audited_by": "garden-audit-live 试点"
+}
