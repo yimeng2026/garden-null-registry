@@ -1,0 +1,33 @@
+{
+  "record_id": "NR-2026-vcia-g1-null",
+  "domain": "虚拟细胞模型可复现性 / virtual-cell model numerical reproduction (VCIA)",
+  "hypothesis": "CellGemma(google/cellgemma-e4b) 对单基因敲降的转录组预测方向，显著优于匹配零模型（即模型“知道”被敲的是哪个基因），可把 VCIA G1 从 machine_checked 升级为 numerically_reproduced。",
+  "zero_model": {
+    "definition": "C1=敲降目标基因X的预测；C2=敲降匹配对照基因Y的预测（同decile、非X）。统计=delta=C1-C2 的差；在匹配零分布上算95%CI与单侧p。数据=Norman CRISPRi同源基因集，Kaggle T4 批量kernel n=20。",
+    "statistic": "mean delta=-0.0303, CI95=[-0.0842,+0.0084], one-sided p=0.249, n_valid=20, n_identical=0。",
+    "threshold": "预注册判据(evidence-schema docs/32-vcia-g1-killtest.md)：CI上界>=0 且 p>0.05 => G1 KILL(null)。有效样本须>=15。"
+  },
+  "judgment": {
+    "verdict": "未通过",
+    "prereg_commit": "evidence-schema main docs/32-vcia-g1-killtest.md；实现 kernel yimenglaoshi/ria-cellgemma-g1-kill-test (id 150395254, COMPLETE)",
+    "rule": "n=20 下 delta 不显著优于零模型 => 维持 machine_checked，不升级 numerically_reproduced；印证 n=6 的“PASS但脆弱”谨慎，更大样本确认 null。"
+  },
+  "data_files": [
+    {
+      "name": "g1_rows.jsonl",
+      "sha256": "7d681e886642a6cbf69b95b4a5f6c6eff30200c93b24733d99b1b8091e9fbad2",
+      "note": "20行逐细胞 C1/C2 delta 原始值"
+    },
+    {
+      "name": "g1_verdict.json",
+      "sha256": "5dd18290767cc69443fbb3b2ecbc3ca5213648e1563b1801e4f3b58f3cf329a8",
+      "note": "G1 KILL(null) 结论与统计"
+    },
+    {
+      "name": "kernel.log",
+      "sha256": "22aa60b3a86b7216c50409616fdb23021bc1f11a3585324482bc990df2832d69",
+      "note": "Kaggle 运行日志：model loaded 109.3s, elapsed 58.7min, G1_DONE"
+    }
+  ],
+  "registered_at": "2026-12-11"
+}
