@@ -1,0 +1,18 @@
+{
+ "record_id": "NR-VO2-SUMMARY",
+ "result_type": "batch_audit_summary",
+ "sample": 6,
+ "verdicts": {
+  "insufficient_evidence": 2,
+  "failed": 3,
+  "partial": 1
+ },
+ "failed": [
+  "VO2-03",
+  "VO2-04",
+  "VO2-06"
+ ],
+ "discipline_note": "2 篇摘要截断判 insufficient_evidence、1 篇实测存在判 partial——系统主动拒绝在证据不足时定罪，践行反 SID-F1 原则。",
+ "seed_precedent": "arXiv 2405.19507 (hyperelastic TPMS metamaterials): 明确记载 FEM 仿真仅在应变<0.2 线性段匹配实验，非线性段有大 gap，且不同可微标定闭合成本不可行——故改用真实打印数据。证明『仿真≠测量』是超材料领域公认开放问题。",
+ "registered_at": "2026-12-11"
+}
