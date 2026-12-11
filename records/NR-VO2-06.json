@@ -1,0 +1,18 @@
+{
+ "record_id": "NR-VO2-06",
+ "result_type": "external_literature_claim_insufficient_evidence",
+ "source": "Ultra-wideband THz metamaterial absorber, 2x2 VO2 nested rings (Micro & Nanostructures, 2025, X-MOL)",
+ "claim_verbatim": "absorption above 90% across 2.5-9.5 THz, near-unity ~100% from 4.0-6.8 THz, fractional bandwidth ~116.66%; Tunability realized by varying the electrical conductivity of VO2 from 200 S/m (insulating) to 2e5 S/m (metallic); analyzed and simulated using CST Microwave Studio; equivalent RLC circuit model simulated using ADS; CST results showed excellent agreement with the RLC circuit model",
+ "null_or_negative_statement": "在所给摘要/检索片段证据下，该装置级/可调主张未获实测支持（非断言其错误，而是证据不足以确认）。",
+ "failure_modes": [
+  "SID-F7",
+  "SID-F2",
+  "SID-F8"
+ ],
+ "evidence_basis": "'design and electromagnetic performance ... analyzed and simulated using CST' + 'RLC circuit model simulated using ADS'",
+ "validation_type": "sim_vs_sim",
+ "verdict": "failed",
+ "reproduce": "确定性规则见 garden-audit-live/records/vo2_audit.py；仅据公开摘要，待全文复核可改判。",
+ "registered_at": "2026-12-11",
+ "audited_by": "garden-audit-live 试点"
+}
