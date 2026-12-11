@@ -1,0 +1,22 @@
+{
+  "record_id": "NR-2026-prox-distance-null",
+  "domain": "城乡收缩预测 / urban-rural population-contraction prediction",
+  "hypothesis": "县域到最近交通接入点(access)的距离、或到最近更强中心城市的距离，可预测该县是否人口收缩，因而 urban-rural-cluster-sim 的 prox_distance_km 可据此标定出一个 ROC 点阈值。",
+  "zero_model": {
+    "definition": "零模型=距离对收缩标签无判别力：收缩县与增长县的距离分布无显著差异，ROC 曲线下面积接近随机。数据=NBER WP33515 逐县·年面板(2,819县,1993-2020)+阿里DataV公开县/市驻点坐标；标签=连续H年人口变化<-1%为收缩；H=3与5各跑一次。",
+    "statistic": "AUC (Mann-Whitney) 与 Youden J；并报告中位距离。access口径 AUC≈0.54, J≈0.08；强中心口径 AUC≈0.50, J≈0.01-0.03；收缩/增长县中位距离≈10/12 km(access)、≈51/51 km(强中心)。",
+    "threshold": "判 null 的规则：AUC∈[0.45,0.55] 且 Youden J<0.10 视为距离无判别力（无信号）。实测两口径均落入该区间。"
+  },
+  "judgment": {
+    "verdict": "未通过",
+    "prereg_commit": "urban-rural-cluster-sim main @29e78887 (PR #2: prox 默认150->50km，并注明距离仅作空间相邻必要条件、非ROC点阈值)",
+    "rule": "若 ROC 点阈值看似干净但 AUC≈0.5，则不得据此主张'prox=X km 判抽水机'；判别力归 η=O/S 与 prox_gap_ratio，距离降为必要条件。该结论已写入 threshold-calibration-evidence.md §近城 与预印本 §7.1 (concept DOI 10.5281/zenodo.25078290)。"
+  },
+  "data_files": [
+    {"name": "county_centers.json", "sha256": "08a3a9674ff36e9ea502f99f52311138ab36e043bd8f284a765f4000762719fb", "note": "2,814 县驻点经纬度(阿里DataV公开区划)，6位adcode与NBER gbcounty直连"},
+    {"name": "center_cities.json", "sha256": "cb1c1b7a0ffcfea543748fe0dd8c68e66c4373788664905c3d74392025cdc303", "note": "393 地级/直辖市中心(强中心集合)"},
+    {"name": "nearcity_yearly.json", "sha256": "3a6a9bada35f76fbdfccd0b5fdee335f19a3a90d434b90a52350ba8d121e9808", "note": "县→最近强中心距离逐年分位(P25/P50/P75/mean, km)"},
+    {"name": "dist_yearly.json", "sha256": "8daae57f39cf6f647423303b1dd000158d3a0648758b280d113cc99efff9112d", "note": "县→最近交通access距离逐年分位(km)，源自NBER County Panel Transport Quality"}
+  ],
+  "registered_at": "2026-12-11"
+}
