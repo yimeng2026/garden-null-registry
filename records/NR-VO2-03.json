@@ -1,0 +1,18 @@
+{
+ "record_id": "NR-VO2-03",
+ "result_type": "external_literature_claim_insufficient_evidence",
+ "source": "Multifunctional and tunable terahertz coding metasurfaces based on VO2 (Opt. Commun., X-MOL)",
+ "claim_verbatim": "by modulating the conductivity of vanadium dioxide, the coding metasurface transition from phase to amplitude regulation ... absorption rates exceeding 90%",
+ "null_or_negative_statement": "在所给摘要/检索片段证据下，该装置级/可调主张未获实测支持（非断言其错误，而是证据不足以确认）。",
+ "failure_modes": [
+  "SID-F7",
+  "SID-F2",
+  "SID-F8"
+ ],
+ "evidence_basis": "coding metasurface design; 'straightforward yet powerful structure' (design-stage, no fixture named)",
+ "validation_type": "design_only",
+ "verdict": "failed",
+ "reproduce": "确定性规则见 garden-audit-live/records/vo2_audit.py；仅据公开摘要，待全文复核可改判。",
+ "registered_at": "2026-12-11",
+ "audited_by": "garden-audit-live 试点"
+}
