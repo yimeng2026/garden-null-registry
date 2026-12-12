@@ -1,0 +1,23 @@
+{
+ "record_id": "NR-2026-cea-b2",
+ "domain": "CEA 六领域迁移总论主张支撑审计 (garden-cea)",
+ "hypothesis": "六份领域迁移总论的量化主张多数带可核查来源标注（各 SUP>=70%）。",
+ "zero_model": {
+  "definition": "复用 B1 冻结规则(hyperlink-aware 抽取、同分类器/阈值)；逐文档 n<=14 条主张。",
+  "statistic": "植物分子农业 n=3 证据不足；中药材 14.3% 未通过；算力余热 28.6% 未通过；RAS 30.8% 未通过；微藻 18.2% 未通过；极端环境 42.9% 部分。总体 n=62 sourced=17 SUP=27.4%。",
+  "threshold": "SUP>=0.7 通过 / 0.4-0.7 部分 / <0.4 未通过 / n<5 证据不足（同 B1）。"
+ },
+ "judgment": {
+  "verdict": "未通过",
+  "prereg_commit": "garden-cea s2_prereg/PREREG-CEA-batch2.md @53eda975d5df8f5230d7f6d11500a53fa8c90b9c",
+  "rule": "六份总论中五份未通过、一份部分、一份样本不足；与 B1(平台总论 SUP=7.1%) 一致——CEA 语料主张以裸数字为主。行动：逐条补来源或显式降级为假设。"
+ },
+ "data_files": [
+  {
+   "name": "CEA-B2-RESULT.md",
+   "sha256": "20105096b4be4fda52624754ae2b455fb65cf9cb12e89ccf0a7acfb9704a30f6",
+   "note": "逐文档 SUP 表"
+  }
+ ],
+ "registered_at": "2026-12-12"
+}
