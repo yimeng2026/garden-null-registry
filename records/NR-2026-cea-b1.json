@@ -1,0 +1,23 @@
+{
+ "record_id": "NR-2026-cea-b1",
+ "domain": "受控环境生物制造主张支撑审计 / CEA claim-support audit (garden-cea)",
+ "hypothesis": "《受控环境合成生物制造平台总论》的量化主张多数带有可核查来源标注（SUP>=70%）。",
+ "zero_model": {
+  "definition": "对 docx 全文（含24个w:hyperlink修正抽取）逐条判定 sourced/self-consistent/bare；Z1=来源标记随机重排1000次、Z2=全文标记密度12.3%基线。",
+  "statistic": "n=14: sourced=1 self=1 bare=12; SUP=0.071; Z1 p=1.000。",
+  "threshold": "冻结规则：SUP>=0.7=通过 / 0.4-0.7=部分 / <0.4=未通过 / n<5=证据不足。"
+ },
+ "judgment": {
+  "verdict": "未通过",
+  "prereg_commit": "garden-cea s2_prereg/PREREG-CEA-batch1.md @726990ac363d8ac4e6decb0bfd8e1d0c2daff12b",
+  "rule": "14条量化主张12条裸数字→支撑结构不成立；后续须逐条补来源或降级为假设。透明记录：v1抽取丢hyperlink致SUP误为0，v2修正后仍<0.4，结论不变。"
+ },
+ "data_files": [
+  {
+   "name": "CEA-B1-RESULT.md",
+   "sha256": "7edc87fb0b1f6aa297d6a1b21462d4cfc5175a461cc12d17b237eadc31156600",
+   "note": "逐条主张×级别×上下文（含v1工具缺陷修正记录）"
+  }
+ ],
+ "registered_at": "2026-12-12"
+}
