@@ -10,7 +10,7 @@
  "judgment": {
   "verdict": "通过",
   "prereg_commit": "garden-imaging-audit s2_prereg/PREREG-J6-batch1.md @3132f9e8ce57a2d6d6d0499aab872adda8ea86a1",
-  "rule": "假设成立：临床级主张影像AI论文约3/4在摘要级无外部验证证据。判定对象=证据是否支持主张，非论文真伪；摘要级关键词操作化，逐篇原文证据行留档可复核。"
+  "rule": "假设成立：临床级主张影像AI论文约3/4在摘要级无外部验证证据。判定对象=证据是否支持主张，非论文真伪；摘要级关键词操作化，逐篇原文证据行留档可复核。 | 批次2 全文抽查(冻结@46f1dc41): FT_confirm 4/5=80%→通过；量化摘要级高估约20%（1/5 全文含外部验证但摘要未提）；校正后全文级缺失率估计约59%（外推、方向不变）。"
  },
  "data_files": [
   {
@@ -27,6 +27,11 @@
    "name": "summary.json",
    "sha256": null,
    "note": "批次汇总统计"
+  },
+  {
+   "name": "batch2_rows.jsonl",
+   "sha256": "4a4ba02de37e8653672a83c02fd335820b02fde89522f7967c2defba0506a31d",
+   "note": "批次2 全文证据行(命中句上下文)"
   }
  ],
  "registered_at": "2026-12-12"
