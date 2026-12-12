@@ -1,0 +1,33 @@
+{
+ "record_id": "NR-2026-j6-batch1",
+ "domain": "医学影像AI主张可证伪审计 / medical imaging AI claim audit (J6)",
+ "hypothesis": "摘要级做出临床性能主张的影像AI论文中，外部验证缺失率(EV_miss)>50%。",
+ "zero_model": {
+  "definition": "EV_miss=摘要中无任何外部验证表述(13个冻结关键词标记)的比例。样本=PubMed proposed框(3,185条)固定种子抽样n=30(seed=20261212)；对照=zero1技术框n=15构造性对照(预期临床主张标记=0)。",
+  "statistic": "EV_miss=22/30=73.3%, Wilson95CI=[55.6%,85.8%]; 临床基线对比7/30; 切片/患者级泄露披露0/30; SIDF7冒充0; zero1对照0/15。",
+  "threshold": "冻结规则：CI下界>0.5=通过 / 上界<=0.5=未通过 / 跨线=部分 / 有效n<20=证据不足。"
+ },
+ "judgment": {
+  "verdict": "通过",
+  "prereg_commit": "garden-imaging-audit s2_prereg/PREREG-J6-batch1.md @3132f9e8ce57a2d6d6d0499aab872adda8ea86a1",
+  "rule": "假设成立：临床级主张影像AI论文约3/4在摘要级无外部验证证据。判定对象=证据是否支持主张，非论文真伪；摘要级关键词操作化，逐篇原文证据行留档可复核。"
+ },
+ "data_files": [
+  {
+   "name": "rows.jsonl",
+   "sha256": "06607dd020f4a2527734a59c3c95d1e3b90e1974b2d0ce64d3b196c012ca1bc6",
+   "note": "30篇打分行(含逐篇ev_markers与原文摘录)"
+  },
+  {
+   "name": "PREREG-J6-batch1.md",
+   "sha256": null,
+   "note": "预注册冻结文档 @commit 3132f9e8 (garden-imaging-audit s2_prereg/)"
+  },
+  {
+   "name": "summary.json",
+   "sha256": null,
+   "note": "批次汇总统计"
+  }
+ ],
+ "registered_at": "2026-12-12"
+}
