@@ -1,0 +1,28 @@
+{
+ "record_id": "NR-2026-pb-briefs",
+ "domain": "智能硬件交底书数值目标依据审计 / P1-P6 briefs claim-support audit (garden-device-briefs)",
+ "hypothesis": "P1–P6 六份产品交底书中，量化设计目标多数带有可核查依据标注（文献/标准/URL/计算链），文档级 SUP>=70%。",
+ "zero_model": {
+  "definition": "两批次双方法交叉：PB-B1 散文行抽取（含>=2数值单位行）、PB-B2 表格感知抽取（>=2非空单元格且含数值单位行）。零模型=文档不含可判定的带依据量化主张行。",
+  "statistic": "PB-B1: n=15 sourced=2 SUP=0.133; PB-B2: n=14 sourced=1 SUP=0.071; 两法行数几乎不重叠且均 n<30/文档级 n<5。",
+  "threshold": "SUP>=0.7=通过 / 0.4-0.7=部分 / <0.4=未通过 / n<5=证据不足。文档级：6/6 两批次均证据不足。"
+ },
+ "judgment": {
+  "verdict": "证据不足（文档级）；语料级观察：交底书显式带依据的量化目标行全语料仅 1-2 条，两独立抽取法一致（SUP 7-13%），表格主体文档与散文抽取双重失配已如实记录。",
+  "prereg_commit": "garden-device-briefs s2_prereg/PREREG-PB-batch1.md @bac19c15; PREREG-PB-batch2.md @91d1172c（B2 为先冻结后看数，非修订B1）",
+  "rule": "规则复用 CEA 冻结版；PB-B2 为独立新预注册而非事后改规则。交底书性质=设计目标，本记录度量透明性，不构成对设计可行性的判断。"
+ },
+ "data_files": [
+  {
+   "name": "PB-B1-RESULT.md",
+   "sha256": "544cf82a0116127fd1dfb56fbdc8f67e7a7b3fab78c0782faa40695686d9413a",
+   "note": "garden-device-briefs@71c60961 docs/PB-B1-RESULT.md"
+  },
+  {
+   "name": "PB-B2-RESULT.md",
+   "sha256": "910feb458e8e6b84099b52074f31e7912f4c8723116d7b5a202213e1618d5104",
+   "note": "garden-device-briefs@1d529fb8 docs/PB-B2-RESULT.md"
+  }
+ ],
+ "registered_at": "2026-12-12"
+}
