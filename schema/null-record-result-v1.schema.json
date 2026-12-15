@@ -1,0 +1,300 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "null-record-result v1（result_type 型审计记录）",
+ "description": "覆盖 records/ 下带 result_type 的审计条目（来源 garden-audit-live 的 VO2 主张-证据匹配审计）。字段仅按现有 6 条记录实际拥有的内容定义，不引入 domain / hypothesis / zero_model 等零模型登记字段；逐 result_type 的必填差异写在 allOf/if-then 中。tools/validate.py 是门禁级子集实现（见其 docstring），只执行根级 required、additionalProperties、enum、pattern、minLength 与已声明对象的子字段检查。",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "record_id",
+  "result_type",
+  "registered_at"
+ ],
+ "properties": {
+  "record_id": {
+   "type": "string",
+   "pattern": "^NR-VO2-[A-Za-z0-9-]+$"
+  },
+  "result_type": {
+   "enum": [
+    "external_literature_claim_insufficient_evidence",
+    "audit_self_verification",
+    "batch_audit_summary",
+    "batch_audit_with_CI"
+   ]
+  },
+  "registered_at": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+  },
+  "source": {
+   "type": "string",
+   "minLength": 8
+  },
+  "claim_verbatim": {
+   "type": "string",
+   "minLength": 12
+  },
+  "null_or_negative_statement": {
+   "type": "string",
+   "minLength": 12
+  },
+  "failure_modes": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string"
+   }
+  },
+  "evidence_basis": {
+   "type": "string",
+   "minLength": 8
+  },
+  "validation_type": {
+   "type": "string"
+  },
+  "verdict": {
+   "enum": [
+    "failed",
+    "partial",
+    "insufficient_evidence"
+   ]
+  },
+  "reproduce": {
+   "type": "string",
+   "minLength": 8
+  },
+  "audited_by": {
+   "type": "string"
+  },
+  "papers_fulltext_checked": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string"
+   }
+  },
+  "misclassifications": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "unretrievable": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "headline_unchanged": {
+   "type": "string",
+   "minLength": 8
+  },
+  "concept_doi": {
+   "type": "string",
+   "pattern": "^10\\.[0-9]{4,9}/[^ ]+$"
+  },
+  "version_doi": {
+   "type": "string",
+   "pattern": "^10\\.[0-9]{4,9}/[^ ]+$"
+  },
+  "version_label": {
+   "type": "string"
+  },
+  "near_miss": {
+   "type": "string"
+  },
+  "sample": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "sample_total": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "n_evaluable": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "verdicts": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "insufficient_evidence",
+    "failed",
+    "partial"
+   ],
+   "properties": {
+    "insufficient_evidence": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "failed": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "partial": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "failed": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string"
+   }
+  },
+  "discipline_note": {
+   "type": "string",
+   "minLength": 12
+  },
+  "seed_precedent": {
+   "type": "string",
+   "minLength": 12
+  },
+  "headline_statistic": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "metric",
+    "k_over_n",
+    "rate_pct",
+    "wilson_95_ci_pct",
+    "interpretation"
+   ],
+   "properties": {
+    "metric": {
+     "type": "string"
+    },
+    "k_over_n": {
+     "type": "string",
+     "pattern": "^[0-9]+/[0-9]+$"
+    },
+    "rate_pct": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "wilson_95_ci_pct": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     }
+    },
+    "interpretation": {
+     "type": "string",
+     "minLength": 12
+    }
+   }
+  },
+  "self_corrections": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string",
+    "minLength": 12
+   }
+  },
+  "insufficient_ids": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string"
+   }
+  },
+  "partial_ids": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string"
+   }
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "result_type": {
+      "const": "external_literature_claim_insufficient_evidence"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "source",
+     "claim_verbatim",
+     "null_or_negative_statement",
+     "failure_modes",
+     "evidence_basis",
+     "validation_type",
+     "verdict",
+     "reproduce",
+     "audited_by"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "result_type": {
+      "const": "audit_self_verification"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "papers_fulltext_checked",
+     "misclassifications",
+     "unretrievable",
+     "headline_unchanged",
+     "concept_doi",
+     "version_doi",
+     "version_label",
+     "near_miss"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "result_type": {
+      "const": "batch_audit_summary"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "sample",
+     "verdicts",
+     "failed",
+     "discipline_note",
+     "seed_precedent"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "result_type": {
+      "const": "batch_audit_with_CI"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "sample_total",
+     "n_evaluable",
+     "verdicts",
+     "headline_statistic",
+     "self_corrections",
+     "insufficient_ids",
+     "partial_ids",
+     "seed_precedent"
+    ]
+   }
+  }
+ ]
+}

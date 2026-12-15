@@ -9,9 +9,25 @@ jobs:
         with: {python-version: '3.11'}
       - name: validate all records
         run: |
-          for f in records/*.json; do
-            python tools/validate.py schema/null-record-v1.schema.json "$f"
-          done
+          python - <<'PY'
+          # 分流：带 result_type 的审计条目走 result 版 schema，其余走 v1 登记 schema。
+          import glob, json, subprocess, sys
+
+          V1 = "schema/null-record-v1.schema.json"
+          RT = "schema/null-record-result-v1.schema.json"
+          files = sorted(glob.glob("records/*.json"))
+          failed = []
+          for f in files:
+              rec = json.load(open(f, encoding="utf-8"))
+              rule = RT if "result_type" in rec else V1
+              print("%s -> %s" % (f, rule), flush=True)
+              if subprocess.run([sys.executable, "tools/validate.py", rule, f]).returncode:
+                  failed.append(f)
+          if failed:
+              print("FAILED %d/%d: %s" % (len(failed), len(files), ", ".join(failed)))
+              sys.exit(1)
+          print("records OK (%d files)" % len(files))
+          PY
       - run: python -m compileall -q .
       - name: structure
         run: |
